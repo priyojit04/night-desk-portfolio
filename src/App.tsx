@@ -6,7 +6,7 @@ import { caseStudies, copy, metrics, moreRepos, profile, projects, skills, type 
 import { city, githubHandle, linkedinHandle, resumeFile } from "./derived";
 import { sig } from "./signature";
 
-const asset = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\\/+/, "")}`;
+const asset = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`;
 import Roadmap from "./components/Roadmap";
 import ContactDesk from "./components/ContactDesk";
 import PullCord from "./components/PullCord";
