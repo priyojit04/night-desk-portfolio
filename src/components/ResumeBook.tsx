@@ -3,6 +3,8 @@ import { about, bookCovers, caseStudies, copy, experience, journey, metrics, mor
 import { githubHandle, linkedinHandle } from "../derived";
 import { sig } from "../signature";
 
+const asset = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\\/+/, "")}`;
+
 type Face = { key: string; node: ReactNode; cover?: boolean };
 
 function Page({ n, title, children }: { n: number; title: string; children: ReactNode }) {
@@ -40,7 +42,7 @@ function useFaces(): Face[] {
           <Page n={1} title="About me">
             <div className="pg__about">
               <div className="pg__photo">
-                <img src="/images/profile.png" alt={profile.name} />
+                <img src={asset("images/profile.png")} alt={profile.name} />
               </div>
               <div>
                 <h4>Hi, I'm {profile.first}.</h4>
