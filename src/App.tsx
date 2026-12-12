@@ -5,6 +5,8 @@ import Lenis from "lenis";
 import { caseStudies, copy, metrics, moreRepos, profile, projects, skills, type CaseStudy } from "./data";
 import { city, githubHandle, linkedinHandle, resumeFile } from "./derived";
 import { sig } from "./signature";
+
+const asset = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\\/+/, "")}`;
 import Roadmap from "./components/Roadmap";
 import ContactDesk from "./components/ContactDesk";
 import PullCord from "./components/PullCord";
@@ -556,7 +558,7 @@ export default function App() {
           <div className="projects">
             {projects.map((p, i) => (
               <article className={`project ${i === 0 ? "project--feature" : ""}`} key={p.title}>
-                <div className="project__visual">{p.image ? <img src={p.image} alt={`${p.title} screenshot`} loading="lazy" /> : <NovaMock />}</div>
+                <div className="project__visual">{p.image ? <img src={p.image.startsWith("http") ? p.image : asset(p.image)} alt={`${p.title} screenshot`} loading="lazy" /> : <NovaMock />}</div>
                 <div className="project__body">
                   <span className="eyebrow">{p.tag}</span>
                   <h3>{p.title}</h3>
@@ -659,7 +661,7 @@ export default function App() {
             <button className="btn btn--ghost btn--sm" onClick={closeResumeScreen}>Close ✕</button>
           </div>
           <div className="resume-sheet__page">
-            <img src="/images/resume-page.png" alt={`Résumé of ${profile.name}`} />
+            <img src={asset("images/resume-page.png")} alt={`Résumé of ${profile.name}`} />
           </div>
           <a className="btn resume-sheet__dl" href={profile.links.resume} download={resumeFile}>
             Download PDF ↓
