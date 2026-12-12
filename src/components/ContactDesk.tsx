@@ -2,7 +2,7 @@ import { useRef, useState, type ReactNode } from "react";
 import { copy, profile } from "../data";
 import { sig } from "../signature";
 
-const asset = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\\/+/, "")}`;
+const asset = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`;
 
 type Item = { id: string; x: number; y: number; r: number; z: number };
 
