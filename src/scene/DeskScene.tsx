@@ -12,7 +12,7 @@ import { PlatformGame } from "./platformGame";
 RectAreaLightUniformsLib.init();
 
 const BASE = import.meta.env.BASE_URL;
-const asset = (path: string) => `${BASE}${path.replace(/^\\/+/, "")}`;
+const asset = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`;
 const MODEL = asset("models/night-desk.glb");
 
 /* ---------- monitor: a code editor that types itself ---------- */
