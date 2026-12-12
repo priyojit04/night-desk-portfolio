@@ -3,7 +3,7 @@ import { about, bookCovers, caseStudies, copy, experience, journey, metrics, mor
 import { githubHandle, linkedinHandle } from "../derived";
 import { sig } from "../signature";
 
-const asset = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\\/+/, "")}`;
+const asset = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`;
 
 type Face = { key: string; node: ReactNode; cover?: boolean };
 
